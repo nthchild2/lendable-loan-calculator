@@ -1,28 +1,20 @@
-import { colors } from "@/theme";
+import HomeScreen from "@/app/navigation/HomeScreen/HomeScreen";
+import { colors } from "@/theme/colors";
 import { LinearGradient } from "expo-linear-gradient";
-import { StyleSheet, Text } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 
-export default function HomeScreen() {
+export default function Index() {
   return (
     <LinearGradient
-      colors={[colors.gradientStart, colors.gradientEnd]}
+      colors={[colors.secondary, colors.primary]}
       start={{ x: 0, y: 0 }}
       end={{ x: 0, y: 1 }}
-      style={styles.gradient}
+      style={{
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+      }}
     >
-      <SafeAreaView style={styles.safeArea}>
-        <Text>Welcome to Expo</Text>
-      </SafeAreaView>
+      <HomeScreen />
     </LinearGradient>
   );
 }
-
-const styles = StyleSheet.create({
-  gradient: {
-    flex: 1,
-  },
-  safeArea: {
-    flex: 1,
-  },
-});

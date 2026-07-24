@@ -14,7 +14,6 @@ From the Expo CLI output you can open the app in an iOS simulator, an Android em
 ```bash
 npm run ios
 npm run android
-npm run web
 ```
 
 ## Testing

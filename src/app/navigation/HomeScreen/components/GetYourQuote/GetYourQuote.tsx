@@ -11,7 +11,11 @@ const GetYourQuote = ({ onPress }: GetYourQuoteProps) => {
   return (
     <View style={styles.bar}>
       <SafeAreaView edges={["bottom"]} style={styles.safeArea}>
-        <Button title="Get your quote »" onPress={onPress} />
+        <Button
+          title="Get your quote »"
+          onPress={onPress}
+          accessibilityHint="Opens a summary of your current quote"
+        />
       </SafeAreaView>
     </View>
   );

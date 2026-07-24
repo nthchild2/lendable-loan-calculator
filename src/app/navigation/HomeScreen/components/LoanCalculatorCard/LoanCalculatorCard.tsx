@@ -44,6 +44,8 @@ const LoanCalculatorCard = ({
             minimumValue={minLoanAmount}
             maximumValue={maxLoanAmount}
             step={loanAmountStep}
+            accessibilityLabel="Loan amount"
+            accessibilityValue={{ text: formatCurrency(loanAmount, 2) }}
           />
         </View>
 
@@ -58,16 +60,26 @@ const LoanCalculatorCard = ({
             minimumValue={0}
             maximumValue={maxLoanDurationOptionIndex}
             step={1}
+            accessibilityLabel="Loan term"
+            accessibilityValue={{ text: loanTermLabel }}
           />
         </View>
       </View>
 
       <View style={styles.resultsSection}>
-        <View style={styles.resultColumn}>
+        <View
+          style={styles.resultColumn}
+          accessible
+          accessibilityLabel={`Interest rate, ${Math.round(interestRate * 100)}%`}
+        >
           <Text style={styles.resultValue}>{Math.round(interestRate * 100)}%</Text>
           <Text style={styles.resultLabel}>Interest rate</Text>
         </View>
-        <View style={styles.resultColumn}>
+        <View
+          style={styles.resultColumn}
+          accessible
+          accessibilityLabel={`Monthly repayment, ${formatCurrency(Math.round(monthlyRepayment))}`}
+        >
           <Text style={styles.resultValue}>{formatCurrency(Math.round(monthlyRepayment))}</Text>
           <Text style={styles.resultLabel}>Monthly repayment</Text>
         </View>

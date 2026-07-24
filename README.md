@@ -19,7 +19,31 @@ npm run web
 
 ## Testing
 
-Not set up yet — planned next. Will document the actual commands here once `jest-expo` is wired up.
+```bash
+npm test
+```
+
+Runs the Jest suite (`jest-expo` preset + `@testing-library/react-native`). Covers:
+
+- `src/utils/loanCalculations.test.ts`, `loanTermOptions.test.ts`, `formatCurrency.test.ts` — the pure business-rule functions: the interest rate tiers, the amortization formula, term labels, currency formatting
+- `src/hooks/useLoanCalculator.test.ts` — state and derived values update correctly as inputs change
+- `LoanCalculatorCard.test.tsx`, `HomeScreen.test.tsx` — rendered output matches given props, and the "Get your quote" → modal open/close flow works end-to-end
+
+No snapshot tests — they flag any diff, meaningful or not, rather than asserting real intent, and don't read as well for a reviewer as a targeted assertion. Everything above asserts actual behavior instead.
+
+`metro.config.js` excludes `*.test.ts(x)` files from the app bundle (not just from Jest) — `expo-router` scans every file under `src/app/` to check for routes, which would otherwise pull test files (and their `jest`-only globals like `expect`) into the real app bundle and crash it at runtime.
+
+## Accessibility
+
+A screen-reader-focused pass (roles, labels, hints, and values) was done over the interactive elements, since none of that is covered by the visual mockup:
+
+- Both sliders expose an `accessibilityLabel` ("Loan amount" / "Loan term") and an `accessibilityValue` with the actual formatted text ("£7,500.00" / "2½ years") — without this, a screen reader would read the library's raw underlying number (e.g. a meaningless index like `3` for the term slider) instead of what the value means.
+- The "Interest rate" / "Monthly repayment" result tiles, and every row in the quote modal, are grouped into one accessible element per row (`accessible` + a combined `accessibilityLabel`) so a screen reader announces "Interest rate, 10%" as a single stop, in natural label-then-value order, instead of two disconnected reads in visual order.
+- The quote modal's title has `accessibilityRole="header"`, reachable via heading navigation.
+- The "Get your quote" button has an `accessibilityHint` ("Opens a summary of your current quote") since the action isn't obvious from the label alone.
+- `Button` sets `accessibilityRole="button"`; its accessible name comes from its visible text automatically (`Pressable` is accessible by default and aggregates child `Text` content), so the announced name always matches what's on screen.
+
+Not part of the original requirements, but the app leans on non-standard controls (a slider-driven calculator, a bespoke modal) where screen-reader behavior isn't automatic the way it would be for plain native buttons or links.
 
 ## Architecture and decisions
 

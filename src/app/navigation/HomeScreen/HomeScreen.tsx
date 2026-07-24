@@ -7,8 +7,14 @@ import GetYourQuote from "@/app/navigation/HomeScreen/components/GetYourQuote/Ge
 import QuoteModal from "@/app/navigation/HomeScreen/components/QuoteModal/QuoteModal";
 import { useLoanCalculator } from "@/hooks/useLoanCalculator";
 
+const DEFAULT_LOAN_AMOUNT = 7500;
+const DEFAULT_LOAN_DURATION_OPTION_INDEX = 3;
+
 const HomeScreen = () => {
-  const calculator = useLoanCalculator();
+  const calculator = useLoanCalculator({
+    initialLoanAmount: DEFAULT_LOAN_AMOUNT,
+    initialLoanDurationOptionIndex: DEFAULT_LOAN_DURATION_OPTION_INDEX,
+  });
   const [isQuoteModalVisible, setIsQuoteModalVisible] = useState(false);
 
   return (

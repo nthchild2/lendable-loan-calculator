@@ -6,9 +6,19 @@ const MIN_LOAN_AMOUNT = 1000;
 const MAX_LOAN_AMOUNT = 20000;
 const LOAN_AMOUNT_STEP = 100;
 
-export const useLoanCalculator = () => {
-  const [loanAmount, setLoanAmount] = useState(7500);
-  const [loanDurationOptionIndex, setLoanDurationOptionIndex] = useState(3);
+interface UseLoanCalculatorParams {
+  initialLoanAmount: number;
+  initialLoanDurationOptionIndex: number;
+}
+
+export const useLoanCalculator = ({
+  initialLoanAmount,
+  initialLoanDurationOptionIndex,
+}: UseLoanCalculatorParams) => {
+  const [loanAmount, setLoanAmount] = useState(initialLoanAmount);
+  const [loanDurationOptionIndex, setLoanDurationOptionIndex] = useState(
+    initialLoanDurationOptionIndex
+  );
 
   const loanTermOption = LOAN_TERM_OPTIONS[loanDurationOptionIndex];
   const interestRate = getInterestRate(loanAmount);

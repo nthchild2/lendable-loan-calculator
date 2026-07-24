@@ -3,7 +3,9 @@ import { useLoanCalculator } from "./useLoanCalculator";
 
 describe("useLoanCalculator", () => {
   it("starts with the mockup's default quote", async () => {
-    const { result } = await renderHook(() => useLoanCalculator());
+    const { result } = await renderHook(() =>
+      useLoanCalculator({ initialLoanAmount: 7500, initialLoanDurationOptionIndex: 3 })
+    );
 
     expect(result.current.loanAmount).toBe(7500);
     expect(result.current.loanTermLabel).toBe("2½ years");
@@ -12,7 +14,9 @@ describe("useLoanCalculator", () => {
   });
 
   it("recalculates the interest rate when the loan amount crosses a tier", async () => {
-    const { result } = await renderHook(() => useLoanCalculator());
+    const { result } = await renderHook(() =>
+      useLoanCalculator({ initialLoanAmount: 7500, initialLoanDurationOptionIndex: 3 })
+    );
 
     await act(() => {
       result.current.setLoanAmount(15000);
@@ -22,7 +26,9 @@ describe("useLoanCalculator", () => {
   });
 
   it("recalculates the term label and repayment when the term changes", async () => {
-    const { result } = await renderHook(() => useLoanCalculator());
+    const { result } = await renderHook(() =>
+      useLoanCalculator({ initialLoanAmount: 7500, initialLoanDurationOptionIndex: 3 })
+    );
 
     await act(() => {
       result.current.setLoanDurationOptionIndex(0);

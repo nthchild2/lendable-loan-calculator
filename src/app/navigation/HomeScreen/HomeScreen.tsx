@@ -36,9 +36,7 @@ const HomeScreen = () => {
           />
         </View>
       </SafeAreaView>
-
       <GetYourQuote onPress={() => setIsQuoteModalVisible(true)} />
-
       <QuoteModal
         visible={isQuoteModalVisible}
         onClose={() => setIsQuoteModalVisible(false)}

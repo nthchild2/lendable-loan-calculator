@@ -3,7 +3,7 @@ import { createThemedStyle } from "@/utils/createThemedStyle";
 const styles = createThemedStyle((theme) => ({
   card: {
     backgroundColor: theme.colors.white,
-    borderRadius: 16,
+    borderRadius: theme.radii.large,
     overflow: "hidden",
   },
   topSection: {

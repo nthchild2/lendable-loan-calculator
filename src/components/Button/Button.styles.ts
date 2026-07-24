@@ -3,7 +3,7 @@ import { createThemedStyle } from "@/utils/createThemedStyle";
 const styles = createThemedStyle((theme) => ({
   button: {
     backgroundColor: theme.colors.primary,
-    borderRadius: 8,
+    borderRadius: theme.radii.small,
     paddingVertical: theme.spacing.large,
     alignItems: "center",
   },

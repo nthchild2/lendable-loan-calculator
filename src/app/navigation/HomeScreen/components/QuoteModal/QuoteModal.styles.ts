@@ -11,7 +11,7 @@ const styles = createThemedStyle((theme) => ({
   card: {
     width: "100%",
     backgroundColor: theme.colors.white,
-    borderRadius: 16,
+    borderRadius: theme.radii.large,
     padding: theme.spacing.huge,
     gap: theme.spacing.large,
   },

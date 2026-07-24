@@ -1,11 +1,9 @@
 import { createThemedStyle } from "@/utils/createThemedStyle";
 
 const styles = createThemedStyle(() => ({
-  gradient: {
-    flex: 1,
-  },
-  safeArea: {
-    flex: 1,
+  slider: {
+    width: "100%",
+    height: 40,
   },
 }));
 

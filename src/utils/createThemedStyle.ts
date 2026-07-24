@@ -1,7 +1,7 @@
 import { StyleSheet } from "react-native";
-import { colors, fontFamilies, fontSizes } from "@/theme";
+import { colors, fontFamilies, fontSizes, spacing } from "@/theme";
 
-const theme = { colors, fontFamilies, fontSizes };
+const theme = { colors, fontFamilies, fontSizes, spacing };
 
 export type Theme = typeof theme;
 

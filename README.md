@@ -1,56 +1,59 @@
-# Welcome to your Expo app 👋
+# Lendable Loan Calculator
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native (Expo) implementation of Lendable's loan calculator coding exercise: two sliders (loan amount, loan term) driving a live interest rate and monthly repayment quote. The full brief is in [REQUIREMENTS.md](./REQUIREMENTS.md).
 
-## Get started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Running the app
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+From the Expo CLI output you can open the app in an iOS simulator, an Android emulator, or Expo Go. Platform-specific shortcuts:
 
-### Other setup steps
+```bash
+npm run ios
+npm run android
+npm run web
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Testing
 
-## Learn more
+Not set up yet — planned next. Will document the actual commands here once `jest-expo` is wired up.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Architecture and decisions
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+The app is intentionally small: one screen, two sliders, four derived values. The guiding rule throughout was **match the actual complexity of the requirements, not the complexity a bigger app might eventually need** — add structure when something concrete needs it, not in anticipation of hypothetical future requirements.
 
-## Join the community
+- **State management**: plain React `useState`, lifted into a single `useLoanCalculator` hook (`src/hooks/`) once both the calculator card and the quote button needed the same values. No Redux, no Context — the state is two numbers with everything else derived from pure functions, and it's only ever shared two levels deep (`HomeScreen` → its two children), which plain props handle fine.
+- **Business logic is isolated from UI**: the interest rate table, the monthly repayment (amortization) formula, the loan term options, and currency formatting all live as pure functions in `src/utils/`, independent of any component. That's deliberate — it's what makes them cheap to unit test without rendering React Native.
+- **Navigation**: the project scaffolded with `expo-router` (Expo's default template) before this work started, and it stayed — replacing it was considered but would have meant reworking the app's entry point for a single-screen app, a bigger and riskier change than the problem justified. To keep the folder structure meaningful despite that, screens live under `src/navigation/` (mirroring how the app is actually organized conceptually), while `src/app/` is kept to just what `expo-router` requires: the route file itself.
+- **Theming**: `src/theme/` holds raw design tokens only — colors, typography (font family/size per the design spec), spacing scale — no pre-composed styles. Each component builds its own `StyleSheet` from those tokens via a small `createThemedStyle` helper, so the tokens stay reusable without forcing every component into a shared style shape it doesn't need.
+- **Reusable components** (`Slider`, `Button`) were extracted only once a second usage actually existed, not preemptively.
+- **The "Get your quote" modal** (`QuoteModal`) is not part of the original design/requirements — the button did nothing, which felt like an obviously unfinished loose end, and showing a summary of the current quote was low-hanging fruit given the state was already being lifted for the button anyway.
 
-Join our community of developers creating universal apps.
+## Tech stack
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Expo SDK 57 (React Native 0.86), TypeScript
+- `expo-router` for the app entry/routing shell
+- `@react-native-community/slider`
+- `expo-linear-gradient`, `@expo-google-fonts/open-sans`
+
+## Project structure
+
+```
+src/
+  app/                    # expo-router entry (routes only)
+    index.tsx
+    navigation/
+      HomeScreen/
+        HomeScreen.tsx
+        components/
+          LoanCalculatorCard/
+          GetYourQuote/
+          QuoteModal/
+  components/             # generic, reusable UI (Slider, Button)
+  hooks/                  # useLoanCalculator
+  theme/                  # colors, typography, spacing tokens
+  utils/                  # pure calculation/formatting functions
+```

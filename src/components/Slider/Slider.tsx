@@ -1,13 +1,18 @@
 import CommunitySlider, { SliderProps } from "@react-native-community/slider";
+import { colors } from "@/theme";
+import styles from "./Slider.styles";
 
-interface CustomSliderProps extends SliderProps {
-  stepper?: boolean;
-}
-
-const Slider = (props: CustomSliderProps) => {
-  const { stepper = false, ...rest } = props;
-
-  return <CommunitySlider {...rest} />;
+const Slider = (props: SliderProps) => {
+  return (
+    <CommunitySlider
+      minimumTrackTintColor={colors.trackLight}
+      maximumTrackTintColor={colors.trackLight}
+      thumbTintColor={colors.primary}
+      thumbSize={32}
+      style={styles.slider}
+      {...props}
+    />
+  );
 };
 
 export default Slider;

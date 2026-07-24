@@ -7,7 +7,7 @@ interface ButtonProps extends PressableProps {
 
 const Button = ({ title, ...rest }: ButtonProps) => {
   return (
-    <Pressable style={styles.button} {...rest}>
+    <Pressable accessibilityRole="button" style={styles.button} {...rest}>
       <Text style={styles.buttonText}>{title}</Text>
     </Pressable>
   );

@@ -1,6 +1,6 @@
 # Lendable Loan Calculator
 
-A React Native (Expo) implementation of Lendable's loan calculator coding exercise: two sliders (loan amount, loan term) driving a live interest rate and monthly repayment quote. The full brief is in [REQUIREMENTS.md](./REQUIREMENTS.md).
+A React Native (Expo) implementation of Lendable's loan calculator coding exercise: two sliders (loan amount, loan term) driving a live interest rate and monthly repayment quote. Lendable's brief and design files belong to them and are not in this repo.
 
 ## Running the app
 
